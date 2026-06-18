@@ -1,0 +1,2368 @@
+---
+const SITE = 'https://tothepilates.co.uk';
+const BOOK_URL = `${SITE}/book-now`;
+const INTRO_URL = `${SITE}/prices`;
+
+const business = {
+  name: "To The Pilates",
+  tagline: "London",
+  subline: "Sculpt. Strengthen. Glow.",
+  phone: "07555 485568",
+  phoneLink: "07555485568",
+  email: "info@tothepilates.com",
+  address: "Lock Studios, Unit G03, 7 Corsican Square, London E3 3YD",
+  bookUrl: BOOK_URL,
+  // 6 real class types from /classes — exact names and descriptions verbatim
+  services: [
+    { number: "01", name: "Fundamentals",   price: "Beginner",     desc: "Learn the fundamentals, correct alignment, breathing, and safe use of the Reformer equipment.", image: "/assets/studio-1.jpg", url: BOOK_URL },
+    { number: "02", name: "Dynamic Flow",   price: "Intermediate", desc: "Build on foundational skills with more complex movements and faster-paced sequences.",           image: "/assets/studio-2.jpg", url: BOOK_URL },
+    { number: "03", name: "Dynamic Flow +", price: "Advanced",     desc: "Expert-level movements with complex choreography and maximum resistance.",                         image: "/assets/studio-1.jpg", url: BOOK_URL },
+    { number: "04", name: "Mixed Level",    price: "All levels",   desc: "Perfect for all experience levels with appropriate challenges and modifications.",                 image: "/assets/studio-2.jpg", url: BOOK_URL },
+    { number: "05", name: "Jumpboard",      price: "Cardio",       desc: "Low-impact cardio workout combining Pilates precision with cardiovascular training.",              image: "/assets/studio-1.jpg", url: BOOK_URL },
+    { number: "06", name: "Mat Pilates",    price: "All levels",   desc: "Traditional floor-based exercises using your body weight and small props.",                        image: "/assets/studio-2.jpg", url: BOOK_URL },
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{business.name} — {business.tagline}</title>
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --bg-soft: #f3eee5;
+      --bg-dark: #1a1a1a;
+      --fg: #1a1a1a;
+      --fg-dim: #6a6560;
+      --accent: #d97757;
+      --accent-warm: #b8593d;
+      --accent-bright: #e88554;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body {
+      opacity: 1;
+    }
+
+    /* ============ LOADER ============ */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 3rem;
+    }
+
+    .loader-top {
+      position: absolute;
+      top: 3rem;
+      left: 3rem;
+      right: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      opacity: 0;
+    }
+
+    .loader-brand {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--fg);
+      letter-spacing: -0.5px;
+    }
+
+    .loader-meta {
+      text-align: right;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      line-height: 1.8;
+    }
+
+    .loader-meta-row {
+      display: block;
+    }
+
+    .loader-meta-row .dash {
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    .loader-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .loader-counter-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .loader-counter {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(8rem, 22vw, 18rem);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -6px;
+      color: var(--fg);
+      line-height: 0.85;
+      display: block;
+      min-width: 1.5em;
+      text-align: right;
+    }
+
+    .loader-percent {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-style: italic;
+      color: var(--accent);
+      line-height: 1;
+      margin-top: 0.5em;
+      opacity: 0;
+    }
+
+    .loader-bottom {
+      position: absolute;
+      bottom: 3rem;
+      left: 3rem;
+      right: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .loader-caption {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      opacity: 0;
+    }
+
+    .loader-bar {
+      flex: 1;
+      max-width: 600px;
+      height: 1px;
+      background: rgba(31, 42, 42, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-warm), var(--accent));
+    }
+
+    .loader-status {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0;
+      min-width: 120px;
+      text-align: right;
+    }
+
+    /* Subtle pulsing dot during loader */
+    .loader-pulse {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1000px;
+      height: 1000px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 107, 107, 0.08) 0%, transparent 60%);
+      animation: pulseBg 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseBg {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.4; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+    }
+
+    @media (max-width: 768px) {
+      .loader-top, .loader-bottom {
+        left: 1.5rem;
+        right: 1.5rem;
+      }
+      .loader-top {
+        top: 1.5rem;
+      }
+      .loader-bottom {
+        bottom: 1.5rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .loader-meta {
+        display: none;
+      }
+    }
+
+    /* ============ CUSTOM CURSOR ============ */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor.hover {
+      transform: translate(-50%, -50%) scale(2.5);
+      background: var(--fg);
+      border-color: var(--fg);
+    }
+
+    @media (hover: none) {
+      .cursor, .cursor-dot {
+        display: none;
+      }
+      html, body {
+        cursor: auto;
+      }
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(247, 243, 235, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(45, 107, 107, 0.08);
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -1px;
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav a {
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+      position: relative;
+      transition: opacity 0.3s;
+    }
+
+    .nav a:hover {
+      opacity: 0.6;
+    }
+
+    .nav-cta {
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--fg);
+      border-radius: 100px;
+      transition: all 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--fg);
+      color: var(--bg) !important;
+      opacity: 1 !important;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 3rem 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(247, 243, 235, 0.65) 0%, rgba(247, 243, 235, 0.95) 100%),
+        url('/assets/hero.jpg') center/cover;
+      z-index: 0;
+    }
+
+    /* Floating 3D shape in hero */
+    .hero-shape {
+      position: absolute;
+      top: 50%;
+      right: -10%;
+      transform: translateY(-50%);
+      width: 70vh;
+      height: 70vh;
+      max-width: 800px;
+      max-height: 800px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      animation: shapeFadeIn 2s ease 2s forwards;
+    }
+
+    @keyframes shapeFadeIn {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-shape {
+        right: -30%;
+        opacity: 0.6;
+      }
+    }
+
+    /* Full-page grain shader (subtle on light bg) */
+    .grain-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9997;
+      mix-blend-mode: multiply;
+      opacity: 0.15;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(45, 107, 107, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(30, 80, 80, 0.12) 0%, transparent 50%);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4rem;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(4rem, 18vw, 20rem);
+      font-weight: 400;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: var(--fg);
+    }
+
+    .hero-title .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-line {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 0.2em;
+      margin-bottom: -0.2em;
+    }
+
+    .hero-line span {
+      display: block;
+    }
+
+    .hero-info {
+      max-width: 320px;
+      text-align: right;
+    }
+
+    .hero-info p {
+      font-size: 0.9rem;
+      color: var(--fg-dim);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+
+    .hero-info-label {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 3rem;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+    }
+
+    .scroll-indicator::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--fg-dim);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.5; }
+      50% { transform: scaleX(1.5); opacity: 1; }
+    }
+
+    /* ============ INTRO SECTION ============ */
+    .intro {
+      padding: 12rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .intro-content {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .intro-label {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .intro-text {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+    }
+
+    .intro-text .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* ============ SERVICES — HORIZONTAL PINNED SCROLL ============ */
+    .services-wrapper {
+      position: relative;
+      background: var(--bg-soft);
+    }
+
+    .services-pin {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 8vw;
+      gap: 4vw;
+    }
+
+    .services-intro {
+      flex-shrink: 0;
+      width: 40vw;
+      padding-right: 4vw;
+    }
+
+    .services-intro h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 2rem;
+    }
+
+    .services-intro h2 .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .services-intro p {
+      color: var(--fg-dim);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 400px;
+    }
+
+    .service-card {
+      /* Reset <a> default styling — card behaves visually like a div */
+      text-decoration: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+      width: 30vw;
+      min-width: 380px;
+      height: 70vh;
+      background: #fefbf3;
+      border-radius: 6px;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(45, 107, 107, 0.12);
+      box-shadow:
+        0 30px 60px -20px rgba(45, 107, 107, 0.18),
+        0 12px 25px -8px rgba(31, 42, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease, border-color 0.6s ease;
+      will-change: transform;
+    }
+
+    .service-card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+      transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+      z-index: 0;
+    }
+
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        rgba(254, 251, 243, 0.5) 0%,
+        rgba(254, 251, 243, 0.85) 60%,
+        rgba(254, 251, 243, 0.98) 100%);
+      z-index: 1;
+      transition: background 0.6s ease;
+    }
+
+    .service-card > .service-number,
+    .service-card > .service-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(45, 107, 107, 0.18) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 1;
+    }
+
+    .service-card:hover {
+      border-color: rgba(45, 107, 107, 0.4);
+      box-shadow:
+        0 50px 100px -20px rgba(45, 107, 107, 0.25),
+        0 25px 50px -10px rgba(31, 42, 42, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .service-card:hover .service-card-bg {
+      opacity: 0.4;
+      transform: scale(1.06);
+    }
+
+    .service-card:hover .service-card-overlay {
+      background: linear-gradient(180deg,
+        rgba(254, 251, 243, 0.25) 0%,
+        rgba(254, 251, 243, 0.65) 60%,
+        rgba(254, 251, 243, 0.95) 100%);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-number {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .service-content {
+      margin-top: auto;
+    }
+
+    .service-name {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      color: var(--fg);
+    }
+
+    .service-desc {
+      color: var(--fg-dim);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      max-width: 280px;
+    }
+
+    .service-price {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .progress-bar {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 1px;
+      background: rgba(31, 42, 42, 0.1);
+      z-index: 10;
+    }
+
+    .progress-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+    }
+
+    /* ============ ABOUT SECTION (Asymmetric) ============ */
+    .about {
+      padding: 12rem 3rem;
+      position: relative;
+    }
+
+    .about-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: start;
+    }
+
+    .about-label {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .about-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 3rem;
+    }
+
+    .about-heading .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .about-text {
+      margin-top: 8rem;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--fg);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p:last-child {
+      color: var(--fg-dim);
+      font-size: 1rem;
+    }
+
+    /* ============ GALLERY (Asymmetric Grid) ============ */
+    .gallery {
+      padding: 8rem 3rem 12rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 5rem;
+    }
+
+    .gallery-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -2px;
+    }
+
+    .gallery-header h2 .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .gallery-counter {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--fg-dim);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2rem;
+    }
+    .gallery-grid-2 .gallery-item-1 {
+      grid-column: 1 / 8;
+      aspect-ratio: 16/10;
+    }
+    .gallery-grid-2 .gallery-item-2 {
+      grid-column: 8 / 13;
+      aspect-ratio: 16/10;
+      margin-top: 0;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--bg-soft);
+    }
+
+    .gallery-item-1 {
+      grid-column: 1 / 7;
+      aspect-ratio: 4/5;
+    }
+
+    .gallery-item-2 {
+      grid-column: 8 / 13;
+      aspect-ratio: 3/4;
+      margin-top: 6rem;
+    }
+
+    .gallery-item-3 {
+      grid-column: 2 / 7;
+      aspect-ratio: 3/4;
+      margin-top: 4rem;
+    }
+
+    .gallery-item-4 {
+      grid-column: 8 / 13;
+      aspect-ratio: 4/5;
+    }
+
+    .gallery-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-item-1 .gallery-bg { background-image: url('/assets/hero.jpg'); }
+    .gallery-item-2 .gallery-bg { background-image: url('/assets/hero.jpg'); }
+    .gallery-item-3 .gallery-bg { background-image: url('/assets/hero.jpg'); }
+    .gallery-item-4 .gallery-bg { background-image: url('/assets/hero.jpg'); }
+
+    .gallery-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(45, 107, 107, 0.1) 0%, rgba(31, 42, 42, 0.5) 100%);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(247, 243, 235, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--fg);
+      z-index: 2;
+    }
+
+    /* ============ MARQUEE ============ */
+    .marquee {
+      padding: 4rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(31, 42, 42, 0.05);
+      border-bottom: 1px solid rgba(31, 42, 42, 0.05);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 4rem;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -1px;
+      white-space: nowrap;
+      color: var(--fg);
+    }
+
+    .marquee-item .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .marquee-item .dot {
+      color: var(--accent);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ============ CONTACT ============ */
+    .contact {
+      padding: 12rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -2px;
+    }
+
+    .contact-heading .italic {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .contact-info {
+      margin-top: 2rem;
+    }
+
+    .contact-block {
+      margin-bottom: 3rem;
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .contact-value {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      color: var(--fg);
+      line-height: 1.5;
+      text-decoration: none;
+      display: block;
+    }
+
+    .magnetic-btn {
+      display: inline-block;
+      margin-top: 4rem;
+      padding: 1.25rem 2.5rem;
+      background: var(--fg);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 100px;
+      position: relative;
+      will-change: transform;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      padding: 4rem 3rem 2rem;
+      border-top: 1px solid rgba(31, 42, 42, 0.05);
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-grid p {
+      font-size: 0.8rem;
+      color: var(--fg-dim);
+      letter-spacing: 0.5px;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .footer-nav a {
+      color: var(--fg-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-nav a:hover { color: var(--accent); }
+
+    /* ============ ANIMATIONS ============ */
+    [data-fade] {
+      opacity: 0;
+    }
+
+    [data-fade-up] {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    /* ============ MOBILE NAV (HAMBURGER) ============ */
+    .burger {
+      display: none;
+      width: 44px; height: 44px;
+      background: transparent;
+      border: none;
+      padding: 12px 8px;
+      cursor: none;
+      position: relative;
+      z-index: 200;
+    }
+    .burger-line {
+      display: block;
+      width: 28px; height: 1.5px;
+      background: var(--fg);
+      margin: 4px auto;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    }
+    .burger.open .burger-line:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .burger.open .burger-line:nth-child(2) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--bg);
+      transform: translateX(100%);
+      transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 5rem 2rem 2.5rem;
+      pointer-events: none;
+    }
+    .mobile-menu.open { transform: translateX(0); pointer-events: auto; }
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem;
+    }
+    .mobile-menu-brand {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--fg);
+      letter-spacing: -0.5px;
+    }
+    .mobile-menu-brand em { font-style: italic; color: var(--accent); }
+    .mobile-menu-close {
+      width: 44px; height: 44px;
+      background: transparent;
+      border: none;
+      cursor: none;
+      padding: 12px;
+      position: relative;
+    }
+    .mobile-menu-close span {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 22px; height: 1.5px;
+      background: var(--fg);
+    }
+    .mobile-menu-close span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+    .mobile-menu-close span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
+    .mobile-menu-nav {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .mobile-menu-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      color: var(--fg);
+      text-decoration: none;
+      padding: 0.65rem 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .mobile-menu.open .mobile-menu-nav a { opacity: 1; transform: translateY(0); }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(1) { transition-delay: 0.15s; }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(2) { transition-delay: 0.22s; }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(3) { transition-delay: 0.29s; }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(4) { transition-delay: 0.36s; }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(5) { transition-delay: 0.43s; }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(6) { transition-delay: 0.50s; }
+    .mobile-menu.open .mobile-menu-nav a:nth-child(7) { transition-delay: 0.57s; }
+    .mobile-menu-nav .num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--accent);
+      min-width: 32px;
+    }
+    .mobile-menu-nav .label {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.25rem, 8vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+    .mobile-menu-footer {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(45, 107, 107, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .mobile-menu-contact {
+      color: var(--fg-dim);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 90;
+      background: var(--accent);
+      color: var(--bg);
+      padding: 1rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 12px 30px -8px rgba(45, 107, 107, 0.45), 0 4px 12px rgba(31, 42, 42, 0.15);
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      backdrop-filter: blur(8px);
+    }
+    .sticky-cta.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .sticky-cta-arrow { font-size: 1rem; line-height: 1; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem 1.25rem;
+      }
+
+      .nav a:not(.nav-cta) {
+        display: none;
+      }
+      .nav .nav-cta { display: none; }
+      .burger { display: block; }
+      .sticky-cta { display: inline-flex; }
+      .cursor, .cursor-dot { display: none !important; }
+      html, body { cursor: auto !important; }
+      footer { padding-bottom: 6rem; }
+
+      /* SERVICES — vertical stack on mobile */
+      .services-wrapper { padding: 4rem 1.25rem 5rem; }
+      .services-pin {
+        height: auto;
+        position: static;
+        overflow: visible;
+      }
+      .services-track {
+        position: static;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 0;
+        transform: none !important;
+      }
+      .services-intro { width: 100%; padding: 0 0 1rem 0; }
+      .services-intro h2 { font-size: clamp(2.5rem, 11vw, 3.5rem); margin-bottom: 1.25rem; }
+      .services-intro p { font-size: 0.95rem; max-width: none; }
+      .service-card {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 60vh;
+        padding: 2rem;
+        transform: none !important;
+      }
+      .progress-bar { display: none; }
+
+      .hero {
+        padding: 0 1.5rem 4rem;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+      }
+
+      .hero-info {
+        text-align: left;
+      }
+
+      .scroll-indicator {
+        left: 1.5rem;
+      }
+
+      .intro, .about, .gallery, .contact {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      .intro-content, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-text {
+        margin-top: 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .gallery-item-1, .gallery-item-2, .gallery-item-3, .gallery-item-4 {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+
+      .services-track {
+        padding: 0 1.5rem;
+      }
+
+      .services-intro {
+        width: 80vw;
+      }
+
+      .service-card {
+        width: 75vw;
+        min-width: 280px;
+        padding: 2rem;
+      }
+    }
+
+    /* ===== REVIEWS SLIDER ===== */
+    .reviews-section {
+      padding: 6rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .reviews-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .reviews-stars { display: flex; gap: 0.25rem; }
+    .reviews-stars .star,
+    .review-stars .star { color: var(--accent); font-size: 1.1rem; }
+    .reviews-rating {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      font-weight: 500;
+    }
+    .reviews-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    .reviews-title em { font-style: italic; color: var(--accent); }
+    .reviews-sub { color: var(--fg-dim); line-height: 1.7; }
+
+    .reviews-stage {
+      position: relative;
+      padding: 0 4rem;
+    }
+    .reviews-track-wrap {
+      overflow: hidden;
+      padding: 1rem 0;
+    }
+    .reviews-track {
+      display: flex;
+      gap: 2rem;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .review-card {
+      flex: 0 0 calc((100% - 4rem) / 3);
+      min-width: 0;
+      padding: 2.5rem;
+      background: rgba(254, 251, 243, 0.92);
+      border: 1px solid rgba(45, 107, 107, 0.12);
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 25px 50px -20px rgba(45, 107, 107, 0.15),
+        0 10px 20px -8px rgba(31, 42, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 35px 70px -20px rgba(45, 107, 107, 0.22),
+        0 15px 25px -10px rgba(31, 42, 42, 0.12);
+    }
+    .review-stars { display: flex; gap: 0.2rem; }
+    .review-quote {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: var(--fg);
+      flex: 1;
+    }
+    .review-quote::before { content: '"'; color: var(--accent); font-style: italic; margin-right: 0.2rem; }
+    .review-quote::after { content: '"'; color: var(--accent); font-style: italic; margin-left: 0.1rem; }
+    .review-author {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(45, 107, 107, 0.1);
+    }
+    .review-name {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--fg);
+    }
+    .review-where {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+    }
+
+    .reviews-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(254, 251, 243, 0.92);
+      border: 1px solid rgba(45, 107, 107, 0.2);
+      cursor: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px -8px rgba(45, 107, 107, 0.2);
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reviews-nav:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+    .reviews-arrow {
+      color: var(--accent);
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+    .reviews-nav:hover .reviews-arrow { color: var(--bg); }
+    .reviews-prev { left: 0; }
+    .reviews-next { right: 0; }
+
+    .reviews-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 3rem;
+    }
+    .reviews-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(45, 107, 107, 0.2);
+      border: none;
+      cursor: none;
+      transition: background 0.3s, transform 0.3s;
+      padding: 0;
+    }
+    .reviews-dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 900px) {
+      .review-card { flex: 0 0 calc((100% - 2rem) / 2); }
+      .reviews-stage { padding: 0 3.5rem; }
+    }
+    @media (max-width: 640px) {
+      .reviews-section { padding: 4rem 1rem; }
+      .reviews-stage { padding: 0 3rem; }
+      .review-card { flex: 0 0 100%; padding: 2rem; }
+      .reviews-track { gap: 1rem; }
+      .reviews-nav { width: 40px; height: 40px; }
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(31, 42, 42, 0.92);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox-stage {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.96);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .lightbox.open .lightbox-stage { transform: scale(1); }
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: -3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--bg);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      background: rgba(254, 251, 243, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .lightbox-counter {
+      position: absolute;
+      top: -3rem;
+      left: 0;
+      color: rgba(254, 251, 243, 0.7);
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .lightbox-close,
+    .lightbox-arrow {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(254, 251, 243, 0.12);
+      border: 1px solid rgba(254, 251, 243, 0.2);
+      backdrop-filter: blur(10px);
+      cursor: none;
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.3s;
+      z-index: 2;
+    }
+    .lightbox-close:hover,
+    .lightbox-arrow:hover {
+      background: rgba(254, 251, 243, 0.25);
+      transform: scale(1.06);
+    }
+    .lightbox-close { top: -3.5rem; right: 0; font-size: 1.4rem; }
+    .lightbox-arrow { top: 50%; transform: translateY(-50%); font-size: 1.3rem; }
+    .lightbox-arrow:hover { transform: translateY(-50%) scale(1.06); }
+    .lightbox-arrow.prev { left: -5rem; }
+    .lightbox-arrow.next { right: -5rem; }
+    @media (max-width: 900px) {
+      .lightbox-arrow.prev { left: 1rem; }
+      .lightbox-arrow.next { right: 1rem; }
+      .lightbox-close { top: 1rem; right: 1rem; }
+      .lightbox-counter { top: 1rem; left: 1.5rem; }
+      .lightbox-caption { bottom: 1rem; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- WEBGL GRAIN -->
+  <canvas class="grain-canvas" id="grainCanvas"></canvas>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-pulse"></div>
+
+    <div class="loader-top" id="loaderTop">
+      <div class="loader-brand">To The <em>Pilates</em></div>
+      <div class="loader-meta">
+        <span class="loader-meta-row"><span class="dash">—</span> Sculpt. Strengthen. Glow.</span>
+        <span class="loader-meta-row"><span class="dash">—</span> Bow E3 · Devons Road DLR</span>
+        <span class="loader-meta-row"><span class="dash">—</span> Women's-Only Studio</span>
+      </div>
+    </div>
+
+    <div class="loader-center">
+      <div class="loader-counter-wrap">
+        <span class="loader-counter" id="loaderCounter">0</span>
+        <span class="loader-percent" id="loaderPercent">%</span>
+      </div>
+    </div>
+
+    <div class="loader-bottom">
+      <div class="loader-caption" id="loaderCaption">Preparing your practice</div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill" id="loaderBar"></div>
+      </div>
+      <div class="loader-status" id="loaderStatus">Loading</div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="/" class="logo">To The <em>Pilates</em></a>
+    <nav class="nav">
+      <a href="/" class="active" data-cursor-hover>Home</a>
+      <a href="#classes" data-cursor-hover>Classes</a>
+      <a href="/memberships" data-cursor-hover>Membership</a>
+      <a href="/pricing" data-cursor-hover>Prices</a>
+      <a href="/studio" data-cursor-hover>Studio</a>
+      <a href="/contact" data-cursor-hover>Contact</a>
+      <a href={BOOK_URL} target="_blank" rel="noopener" class="nav-cta" data-cursor-hover>Book Now</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+  </header>
+
+  <!-- MOBILE FULLSCREEN MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <div class="mobile-menu-brand">To The <em>Pilates</em></div>
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="/"            data-menu-link><span class="num">01</span><span class="label">Home</span></a>
+      <a href="#classes"     data-menu-link><span class="num">02</span><span class="label">Classes</span></a>
+      <a href="/memberships" data-menu-link><span class="num">03</span><span class="label">Membership</span></a>
+      <a href="/pricing"     data-menu-link><span class="num">04</span><span class="label">Prices</span></a>
+      <a href="/studio"      data-menu-link><span class="num">05</span><span class="label">Studio</span></a>
+      <a href="/contact"     data-menu-link><span class="num">06</span><span class="label">Contact</span></a>
+      <a href={BOOK_URL} target="_blank" rel="noopener" data-menu-link><span class="num">07</span><span class="label">Book Now</span></a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <a href={`tel:${business.phoneLink}`} class="mobile-menu-contact">{business.phone}</a>
+      <a href={`mailto:${business.email}`} class="mobile-menu-contact">{business.email}</a>
+    </div>
+  </div>
+
+  <!-- STICKY MOBILE CTA -->
+  <a href={BOOK_URL} target="_blank" rel="noopener" class="sticky-cta" id="stickyCta">Book Now<span class="sticky-cta-arrow">→</span></a>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <canvas class="hero-shape" id="heroShape"></canvas>
+    <div class="hero-content">
+      <div class="hero-meta">
+        <h1 class="hero-title" data-parallax="20">
+          <span class="hero-line"><span>Sculpt.</span></span>
+          <span class="hero-line"><span class="italic">Strengthen. Glow.</span></span>
+        </h1>
+        <div class="hero-info" data-parallax="40">
+          <p class="hero-info-label" id="heroLabel">/ Women's-Only Pilates · Bow E3 · Devons Road DLR</p>
+          <p id="heroDesc">Boutique Reformer, Mat and Jumpboard classes for women. Six Balanced Body Reformers and eight Mat spaces, right next door to Devons Road station. New here? Three classes for £49.90.</p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator" id="scrollIndicator">
+      Scroll
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="intro-content">
+      <div class="intro-label" data-fade-up>—  Studio</div>
+      <h2 class="intro-text" data-split-text>
+        A beautiful space for your <span class="italic">Pilates practice.</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- SERVICES (CLASSES) — HORIZONTAL PINNED -->
+  <div class="services-wrapper" id="classes">
+    <div class="services-pin" id="servicesPin">
+      <div class="services-track" id="servicesTrack">
+        <div class="services-intro">
+          <h2>Our <span class="italic">classes</span></h2>
+          <p>Six class types across Reformer, Mat and Jumpboard — from Fundamentals for beginners through Dynamic Flow + for advanced practitioners. All 50 minutes.</p>
+        </div>
+        {business.services.map(service => (
+          <a href={service.url} target="_blank" rel="noopener" class="service-card" data-cursor-hover data-tilt>
+            <div class="service-card-bg" style={`background-image: url('${service.image}')`}></div>
+            <div class="service-card-overlay"></div>
+            <div class="service-number">{service.number}</div>
+            <div class="service-content">
+              <h3 class="service-name">{service.name}</h3>
+              <p class="service-desc">{service.desc}</p>
+              <div class="service-price">{service.price}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div>
+        <div class="about-label" data-fade-up>—  About</div>
+        <h2 class="about-heading" data-split-text>
+          Built for <span class="italic">every body.</span>
+        </h2>
+      </div>
+      <div class="about-text" data-fade-up>
+        <p>To The Pilates is a women's-only boutique studio in Bow, right next door to Devons Road DLR. Inside: six Balanced Body Reformers, eight Mat Pilates spaces and Jumpboards for cardio classes.</p>
+        <p>Six class types across Reformer, Mat and Jumpboard — Fundamentals through Dynamic Flow + — so there's a class for whichever body you're bringing today. Sessions are 50 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY — 2 real studio photos -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header">
+      <h2 data-split-text>The <span class="italic">studio</span></h2>
+      <div class="gallery-counter">/01—02</div>
+    </div>
+    <div class="gallery-grid gallery-grid-2" id="galleryGrid">
+      <div class="gallery-item gallery-item-1" data-cursor-hover data-tilt
+           data-lightbox-src="/assets/studio-1.jpg" data-lightbox-label="01 Lock Studios">
+        <div class="gallery-bg" style="background-image: url('/assets/studio-1.jpg')"></div>
+        <div class="gallery-label">/ 01 Lock Studios</div>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item gallery-item-2" data-cursor-hover data-tilt
+           data-lightbox-src="/assets/studio-2.jpg" data-lightbox-label="02 Reformer floor">
+        <div class="gallery-bg" style="background-image: url('/assets/studio-2.jpg')"></div>
+        <div class="gallery-label">/ 02 Reformer floor</div>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-item">Sculpt <span class="dot">·</span> Strengthen <span class="dot">·</span> Glow <span class="italic">·</span> Reformer <span class="dot">·</span> Mat <span class="dot">·</span> Jumpboard <span class="italic">·</span> Women's-Only <span class="dot">·</span> Bow E3 <span class="dot">·</span>&nbsp;</div>
+      <div class="marquee-item">Sculpt <span class="dot">·</span> Strengthen <span class="dot">·</span> Glow <span class="italic">·</span> Reformer <span class="dot">·</span> Mat <span class="dot">·</span> Jumpboard <span class="italic">·</span> Women's-Only <span class="dot">·</span> Bow E3 <span class="dot">·</span>&nbsp;</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-grid">
+      <h2 class="contact-heading" data-split-text>
+        Start with the <span class="italic">3-class intro.</span>
+      </h2>
+      <div class="contact-info" data-fade-up>
+        <div class="contact-block">
+          <div class="contact-label">/ Visit</div>
+          <p class="contact-value">{business.address}</p>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">/ Phone</div>
+          <a href={`tel:${business.phoneLink}`} class="contact-value">{business.phone}</a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">/ Email</div>
+          <a href={`mailto:${business.email}`} class="contact-value">{business.email}</a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">/ Nearest tube</div>
+          <p class="contact-value">Devons Road DLR · 1 min</p>
+        </div>
+        <a href={INTRO_URL} target="_blank" rel="noopener" class="magnetic-btn" data-magnetic data-cursor-hover>3 Classes · £49.90 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews section removed for demo — add when real Google reviews are pulled -->
+
+  <!-- GALLERY LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer">
+    <div class="lightbox-stage">
+      <div class="lightbox-counter" id="lightboxCounter">01 / 04</div>
+      <button class="lightbox-close" id="lightboxClose" data-cursor-hover aria-label="Close gallery viewer">✕</button>
+      <button class="lightbox-arrow prev" id="lightboxPrev" data-cursor-hover aria-label="Previous image">←</button>
+      <img class="lightbox-image" id="lightboxImage" src="" alt="" />
+      <button class="lightbox-arrow next" id="lightboxNext" data-cursor-hover aria-label="Next image">→</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <p>© 2026 To The Pilates London. Women's-only studio in Bow.</p>
+      <div class="footer-nav">
+        <a href="/" data-cursor-hover>Home</a>
+        <a href="#classes" data-cursor-hover>Classes</a>
+        <a href="/memberships" data-cursor-hover>Membership</a>
+        <a href="/pricing" data-cursor-hover>Prices</a>
+        <a href="/studio" data-cursor-hover>Studio</a>
+        <a href="/contact" data-cursor-hover>Contact</a>
+        <a href={BOOK_URL} target="_blank" rel="noopener" data-cursor-hover>Book Now</a>
+      </div>
+      <p>{business.address}</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    import Lenis from 'lenis';
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ============ TOUCH DETECTION ============
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    // ============ HAMBURGER MENU ============
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    function openMenu() {
+      mobileMenu?.classList.add('open');
+      burger?.classList.add('open');
+      mobileMenu?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu?.classList.remove('open');
+      burger?.classList.remove('open');
+      mobileMenu?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    burger?.addEventListener('click', () => {
+      if (mobileMenu?.classList.contains('open')) closeMenu(); else openMenu();
+    });
+    mobileMenuClose?.addEventListener('click', closeMenu);
+    document.querySelectorAll('[data-menu-link]').forEach((link) => {
+      link.addEventListener('click', () => setTimeout(closeMenu, 80));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu?.classList.contains('open')) closeMenu();
+    });
+
+    // ============ STICKY CTA VISIBILITY ============
+    const stickyCta = document.getElementById('stickyCta');
+    if (stickyCta) {
+      let stickyVisible = false;
+      function updateSticky() {
+        const y = window.scrollY;
+        const nearBottom = window.innerHeight + y >= document.body.scrollHeight - 200;
+        const shouldShow = y > 400 && !nearBottom;
+        if (shouldShow !== stickyVisible) {
+          stickyVisible = shouldShow;
+          stickyCta.classList.toggle('visible', shouldShow);
+        }
+      }
+      window.addEventListener('scroll', updateSticky, { passive: true });
+      updateSticky();
+    }
+
+    // ============ INIT WEBGL EFFECTS (lazy, won't break page if it fails) ============
+    (async () => {
+      try {
+        const [{ initGrain }, { initFloatingShape }] = await Promise.all([
+          import('../scripts/grain.js'),
+          import('../scripts/floatingShape.js'),
+        ]);
+        const grainCanvas = document.getElementById('grainCanvas');
+        const shapeCanvas = document.getElementById('heroShape');
+        if (grainCanvas) initGrain(grainCanvas);
+        if (shapeCanvas) initFloatingShape(shapeCanvas);
+      } catch (err) {
+        console.warn('WebGL effects skipped:', err);
+      }
+    })();
+
+    // ============ MOUSE PARALLAX (Hero) ============
+    const heroSection = document.querySelector('.hero');
+    if (heroSection) {
+      const parallaxEls = heroSection.querySelectorAll('[data-parallax]');
+      const setters = Array.from(parallaxEls).map(el => ({
+        el,
+        depth: parseFloat(el.dataset.parallax) || 20,
+        xTo: gsap.quickTo(el, 'x', { duration: 0.8, ease: 'power3' }),
+        yTo: gsap.quickTo(el, 'y', { duration: 0.8, ease: 'power3' }),
+      }));
+
+      heroSection.addEventListener('pointermove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / rect.width - 0.5;
+        const my = (e.clientY - rect.top) / rect.height - 0.5;
+        setters.forEach(({ depth, xTo, yTo }) => {
+          xTo(mx * depth * -1);
+          yTo(my * depth * -1);
+        });
+      });
+
+      heroSection.addEventListener('pointerleave', () => {
+        setters.forEach(({ xTo, yTo }) => {
+          xTo(0);
+          yTo(0);
+        });
+      });
+    }
+
+    // ============ LENIS SMOOTH SCROLL ============
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // ============ LOADER ============
+    const loaderCounter = document.getElementById('loaderCounter');
+    const loaderBar = document.getElementById('loaderBar');
+    const loaderStatus = document.getElementById('loaderStatus');
+    const loader = document.getElementById('loader');
+
+    // Skip loader on subsequent navigation within this session
+    const SESSION_KEY = 'cs-loaded';
+    const skipLoader = sessionStorage.getItem(SESSION_KEY) === '1';
+
+    if (skipLoader) {
+      // Hide loader immediately, no animation
+      if (loader) loader.style.display = 'none';
+      document.body.classList.add('loaded');
+      // Hero text should be visible right away
+      gsap.set('.hero-line span', { yPercent: 0 });
+      gsap.set('#heroLabel, #heroDesc, #scrollIndicator', { opacity: 1, y: 0 });
+    } else {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      // Initial state for hero-line spans (animated in after loader)
+      gsap.set('.hero-line span', { yPercent: 110 });
+      gsap.set('#heroLabel, #heroDesc, #scrollIndicator', { opacity: 0, y: 20 });
+    }
+
+    // Status messages that change during loading
+    const statusMessages = [
+      { at: 0, text: 'Initialising' },
+      { at: 20, text: 'Loading assets' },
+      { at: 45, text: 'Composing layout' },
+      { at: 70, text: 'Polishing details' },
+      { at: 90, text: 'Almost ready' },
+      { at: 100, text: 'Welcome' },
+    ];
+
+    let lastStatus = '';
+    function updateStatus(val) {
+      for (let i = statusMessages.length - 1; i >= 0; i--) {
+        if (val >= statusMessages[i].at) {
+          if (statusMessages[i].text !== lastStatus) {
+            lastStatus = statusMessages[i].text;
+            gsap.to(loaderStatus, {
+              opacity: 0,
+              duration: 0.15,
+              onComplete: () => {
+                loaderStatus.textContent = lastStatus;
+                gsap.to(loaderStatus, { opacity: 1, duration: 0.3 });
+              }
+            });
+          }
+          break;
+        }
+      }
+    }
+
+    // Intro animation — fade in loader elements first (skip if loader is hidden)
+    if (!skipLoader) {
+      const introTl = gsap.timeline();
+      introTl
+        .to('#loaderTop, #loaderCaption, #loaderStatus', {
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power2.out',
+          stagger: 0.1,
+        })
+        .to('#loaderPercent', {
+          opacity: 1,
+          duration: 0.5,
+          ease: 'power2.out',
+        }, '-=0.4');
+    }
+
+    // Counter animation — only runs on first session visit
+    let count = { val: 0 };
+
+    if (!skipLoader) gsap.to(count, {
+      val: 100,
+      duration: 3.5,
+      ease: 'power1.inOut',
+      delay: 0.6,
+      onUpdate: () => {
+        const v = Math.floor(count.val);
+        loaderCounter.textContent = v;
+        loaderBar.style.width = count.val + '%';
+        updateStatus(v);
+      },
+      onComplete: () => {
+        document.body.classList.add('loaded');
+
+        // Hold at 100 briefly, then dramatic exit
+        const tl = gsap.timeline({ delay: 0.5 });
+
+        // Fade out loader content
+        tl.to('#loaderTop, #loaderCaption, #loaderStatus, .loader-bar', {
+          opacity: 0,
+          y: -10,
+          duration: 0.5,
+          ease: 'power2.inOut',
+          stagger: 0.05,
+        })
+        // Counter scales and fades
+        .to('#loaderCounter, #loaderPercent', {
+          opacity: 0,
+          scale: 0.9,
+          y: -30,
+          duration: 0.8,
+          ease: 'expo.inOut',
+        }, '-=0.3')
+        // Pulse fades
+        .to('.loader-pulse', {
+          opacity: 0,
+          duration: 0.6,
+        }, '-=0.6')
+        // Loader sweeps up
+        .to(loader, {
+          yPercent: -100,
+          duration: 1.4,
+          ease: 'expo.inOut',
+        }, '-=0.4')
+        .set(loader, { display: 'none' })
+        // Hero text reveals
+        .to('.hero-line span', {
+          yPercent: 0,
+          duration: 1.4,
+          stagger: 0.12,
+          ease: 'expo.out',
+        }, '-=0.9')
+        .to('#heroLabel, #heroDesc, #scrollIndicator', {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          stagger: 0.1,
+          ease: 'power2.out',
+        }, '-=1');
+      },
+    });
+
+    // ============ CUSTOM CURSOR ============
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+
+    const xTo = gsap.quickTo(cursor, 'x', { duration: 0.25, ease: 'power3' });
+    const yTo = gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3' });
+    const xDot = gsap.quickTo(cursorDot, 'x', { duration: 0.05, ease: 'power3' });
+    const yDot = gsap.quickTo(cursorDot, 'y', { duration: 0.05, ease: 'power3' });
+
+    window.addEventListener('mousemove', (e) => {
+      xTo(e.clientX);
+      yTo(e.clientY);
+      xDot(e.clientX);
+      yDot(e.clientY);
+    });
+
+    // Cursor hover states
+    document.querySelectorAll('a, button, [data-cursor-hover]').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // ============ MAGNETIC BUTTONS (skip on touch) ============
+    if (!isTouch) document.querySelectorAll('[data-magnetic]').forEach(btn => {
+      const strength = 0.4;
+      const xMag = gsap.quickTo(btn, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.3)' });
+      const yMag = gsap.quickTo(btn, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.3)' });
+
+      btn.addEventListener('mousemove', (e) => {
+        const { left, top, width, height } = btn.getBoundingClientRect();
+        const x = (e.clientX - (left + width / 2)) * strength;
+        const y = (e.clientY - (top + height / 2)) * strength;
+        xMag(x);
+        yMag(y);
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        xMag(0);
+        yMag(0);
+      });
+    });
+
+    // ============ SPLIT TEXT REVEAL (text nodes only) ============
+    function splitTextNodes(el) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.textContent.trim()) textNodes.push(node);
+      }
+
+      textNodes.forEach((textNode) => {
+        const parts = textNode.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach((part) => {
+          if (!part) return;
+          if (part.trim() === '') {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const mask = document.createElement('span');
+            mask.className = 'word-mask';
+            mask.style.cssText = 'display:inline-block; overflow:hidden; vertical-align:bottom; line-height:1.1;';
+            const inner = document.createElement('span');
+            inner.className = 'word-inner';
+            inner.style.cssText = 'display:inline-block;';
+            inner.textContent = part;
+            mask.appendChild(inner);
+            frag.appendChild(mask);
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    }
+
+    document.querySelectorAll('[data-split-text]').forEach((el) => {
+      splitTextNodes(el);
+      const innerSpans = el.querySelectorAll('.word-inner');
+      // Set initial state via GSAP so it has full control of the transform
+      gsap.set(innerSpans, { yPercent: 110 });
+
+      gsap.to(innerSpans, {
+        yPercent: 0,
+        duration: 1.2,
+        stagger: 0.03,
+        ease: 'expo.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          once: true,
+        },
+      });
+    });
+
+    // ============ FADE UP ANIMATIONS ============
+    document.querySelectorAll('[data-fade-up]').forEach(el => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          once: true,
+        }
+      });
+    });
+
+    // ============ HORIZONTAL PINNED SERVICES ============
+    const servicesTrack = document.getElementById('servicesTrack');
+    const servicesPin = document.getElementById('servicesPin');
+    const progressFill = document.getElementById('progressFill');
+
+    // Horizontal pin disabled on touch / mobile (CSS converts to vertical stack)
+    if (servicesTrack && servicesPin && !isTouch && window.innerWidth > 768) {
+      const totalScroll = servicesTrack.scrollWidth - window.innerWidth;
+
+      ScrollTrigger.create({
+        trigger: servicesPin,
+        start: 'top top',
+        end: () => `+=${totalScroll}`,
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          gsap.set(servicesTrack, { x: -totalScroll * self.progress });
+          gsap.set(progressFill, { width: `${self.progress * 100}%` });
+        }
+      });
+    }
+
+    // ============ REVIEWS SLIDER ============
+    (function initReviewsSlider() {
+      const track = document.getElementById('reviewsTrack');
+      const prevBtn = document.getElementById('reviewsPrev');
+      const nextBtn = document.getElementById('reviewsNext');
+      const dotsContainer = document.getElementById('reviewsDots');
+      if (!track) return;
+
+      const cards = Array.from(track.querySelectorAll('.review-card'));
+      if (!cards.length) return;
+
+      let perView = 3;
+      let current = 0;
+      let autoTimer = null;
+
+      function computePerView() {
+        if (window.innerWidth <= 640) perView = 1;
+        else if (window.innerWidth <= 900) perView = 2;
+        else perView = 3;
+      }
+
+      function maxIndex() {
+        return Math.max(0, cards.length - perView);
+      }
+
+      function update() {
+        const card = cards[0];
+        if (!card) return;
+        const gap = parseFloat(getComputedStyle(track).gap) || 32;
+        const x = -current * (card.offsetWidth + gap);
+        track.style.transform = `translateX(${x}px)`;
+        const dots = dotsContainer?.querySelectorAll('.reviews-dot') || [];
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function go(idx) {
+        const max = maxIndex();
+        current = idx < 0 ? max : idx > max ? 0 : idx;
+        update();
+      }
+
+      function buildDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        const total = maxIndex() + 1;
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'reviews-dot' + (i === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to review ${i + 1}`);
+          dot.setAttribute('data-cursor-hover', '');
+          dot.addEventListener('click', () => { stopAuto(); go(i); startAuto(); });
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = window.setInterval(() => go(current + 1), 6000);
+      }
+      function stopAuto() {
+        if (autoTimer) { window.clearInterval(autoTimer); autoTimer = null; }
+      }
+
+      prevBtn?.addEventListener('click', () => { stopAuto(); go(current - 1); startAuto(); });
+      nextBtn?.addEventListener('click', () => { stopAuto(); go(current + 1); startAuto(); });
+
+      const section = document.getElementById('reviewsSection');
+      section?.addEventListener('mouseenter', stopAuto);
+      section?.addEventListener('mouseleave', startAuto);
+
+      window.addEventListener('resize', () => {
+        const prevPerView = perView;
+        computePerView();
+        if (prevPerView !== perView) buildDots();
+        current = Math.min(current, maxIndex());
+        update();
+      });
+
+      computePerView();
+      buildDots();
+      update();
+      startAuto();
+    })();
+
+    // ============ GALLERY LIGHTBOX ============
+    (function initGalleryLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImage');
+      const counter = document.getElementById('lightboxCounter');
+      const caption = document.getElementById('lightboxCaption');
+      const closeBtn = document.getElementById('lightboxClose');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      const galleryItems = document.querySelectorAll('[data-lightbox-src]');
+      if (!lightbox || !galleryItems.length) return;
+
+      const items = Array.from(galleryItems).map((el) => ({
+        src: el.dataset.lightboxSrc,
+        label: el.dataset.lightboxLabel || '',
+      }));
+      let current = 0;
+
+      function show(idx) {
+        current = (idx + items.length) % items.length;
+        const item = items[current];
+        if (img) { img.src = item.src; img.alt = item.label; }
+        if (counter) counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+        if (caption) caption.textContent = item.label;
+      }
+
+      function open(idx) {
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        try { lenis.stop(); } catch(e){}
+        show(idx);
+      }
+      function close() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        try { lenis.start(); } catch(e){}
+      }
+
+      galleryItems.forEach((el, idx) => {
+        el.addEventListener('click', () => open(idx));
+      });
+
+      closeBtn?.addEventListener('click', close);
+      prevBtn?.addEventListener('click', () => show(current - 1));
+      nextBtn?.addEventListener('click', () => show(current + 1));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight') show(current + 1);
+        else if (e.key === 'ArrowLeft') show(current - 1);
+      });
+    })();
+
+    // ============ REFRESH ON LOAD ============
+    window.addEventListener('load', () => {
+      ScrollTrigger.refresh();
+    });
+  </script>
+</body>
+</html>

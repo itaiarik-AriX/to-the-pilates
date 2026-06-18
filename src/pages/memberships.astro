@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const SITE = 'https://tothepilates.co.uk';
+const BOOK_URL = `${SITE}/book-now`;
+const MEMBERSHIP_URL = `${SITE}/membership`;
+
+// All four tiers + their exact features pulled verbatim from /membership.
+const tiers = [
+  { name: 'Base',      price: '£80',  unit: '/ month', perClass: '£20 per class',    classesPerMonth: '4 classes / month',  body: 'Monthly billing, auto-renew.' },
+  { name: 'Core',      price: '£144', unit: '/ month', perClass: '£18 per class',    classesPerMonth: '8 classes / month',  body: 'Monthly billing, auto-renew.', highlight: true },
+  { name: 'Elite',     price: '£190', unit: '/ month', perClass: '£15.83 per class', classesPerMonth: '12 classes / month', body: 'Monthly billing, auto-renew.' },
+  { name: 'Unlimited', price: '£290', unit: '/ month', perClass: 'No class cap',     classesPerMonth: 'Unlimited classes',  body: 'Monthly billing, auto-renew.' },
+];
+---
+
+<BaseLayout title="Membership — To The Pilates" description="Four membership tiers from £80/month: Base, Core, Elite and Unlimited. Auto-renewing monthly billing.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Membership</div>
+    <h1 class="page-hero-title">Train how <em>often</em> you want.</h1>
+    <p class="page-hero-sub">Four tiers, from 4 classes a month to fully unlimited. All memberships are monthly with auto-renewal — pause for holidays, cancel with 30 days' notice.</p>
+  </section>
+
+  <section class="section">
+    <div class="grid-4">
+      {tiers.map(t => (
+        <a href={MEMBERSHIP_URL} target="_blank" rel="noopener" class:list={['card', 'tier-card', { highlight: t.highlight }]}>
+          {t.highlight && <div class="badge">Most Popular</div>}
+          <div class="tier-name">{t.name}</div>
+          <div class="tier-price">{t.price}<span class="tier-unit">{t.unit}</span></div>
+          <div class="tier-meta">{t.perClass}</div>
+          <ul class="tier-bullets">
+            <li>{t.classesPerMonth}</li>
+            <li>{t.body}</li>
+          </ul>
+          <div class="tier-cta">Subscribe<span class="arrow">→</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section policy">
+    <h3>How memberships work</h3>
+    <p>All memberships are billed monthly with automatic renewal on the same date each month. Pause for holidays or cancel anytime with 30 days' notice before your next renewal date.</p>
+    <p class="small">Prefer pay-as-you-go? See the full <a href="/pricing">pricing page</a> for class packs from 1 to 20 classes.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .page-hero-title { font-family: 'Fraunces', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -3px; margin-bottom: 1.5rem; }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub { font-size: 1.1rem; color: var(--fg-dim); max-width: 600px; line-height: 1.7; }
+
+  .section { padding: 2rem 3rem 4rem; max-width: 1400px; margin: 0 auto; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid rgba(217, 119, 87, 0.15);
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    padding: 2rem;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(217, 119, 87, 0.4); box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.1); }
+  .tier-card.highlight { border-color: rgba(217, 119, 87, 0.5); background: #fff1ea; }
+  .badge {
+    position: absolute;
+    top: -10px;
+    right: 1.25rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+  }
+  .tier-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+  }
+  .tier-price {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 0.25rem;
+  }
+  .tier-unit { font-size: 0.9rem; font-style: normal; color: var(--fg-dim); margin-left: 0.25rem; }
+  .tier-meta {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .tier-bullets {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .tier-bullets li {
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .tier-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 6px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .tier-cta {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .arrow { transition: transform 0.3s; }
+  .card:hover .arrow { transform: translateX(4px); }
+
+  .policy { text-align: center; max-width: 720px; }
+  .policy h3 { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.4rem; color: var(--accent); margin-bottom: 1rem; }
+  .policy p { color: var(--fg-dim); line-height: 1.7; margin-bottom: 1rem; }
+  .policy .small { font-size: 0.85rem; opacity: 0.85; }
+  .policy a { color: var(--accent); }
+
+  @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px) { .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; } }
+  @media (max-width: 600px) { .grid-4 { grid-template-columns: 1fr; } }
+</style>

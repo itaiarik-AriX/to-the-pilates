@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const SITE = 'https://tothepilates.co.uk';
+const BOOK_URL = `${SITE}/book-now`;
+const PRICES_URL = `${SITE}/prices`;
+const address = 'Lock Studios, Unit G03, 7 Corsican Square, London E3 3YD';
+const phone = '07555 485568';
+const phoneLink = '07555485568';
+const email = 'info@tothepilates.com';
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=To+The+Pilates+Lock+Studios+Corsican+Square+London+E3+3YD';
+---
+
+<BaseLayout title="Contact — To The Pilates" description="Find To The Pilates in Bow E3, right next door to Devons Road DLR. Phone, email and address.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Contact</div>
+    <h1 class="page-hero-title">Say <em>hi.</em></h1>
+    <p class="page-hero-sub">Send us a message via the form, call, or pop in — we're right next door to Devons Road DLR.</p>
+  </section>
+
+  <section class="section contact-section">
+    <div class="contact-grid">
+      <form class="contact-form" action={`mailto:${email}`} method="POST" enctype="text/plain">
+        <div class="section-label">— Send a message</div>
+        <h2 class="form-title">Drop us a <em>note.</em></h2>
+        <div class="form-row">
+          <label>Name</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="form-row">
+          <label>Email</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="form-row">
+          <label>Phone (optional)</label>
+          <input type="tel" name="phone" />
+        </div>
+        <div class="form-row">
+          <label>What's this about?</label>
+          <select name="topic">
+            <option>New to Reformer Pilates</option>
+            <option>Intro Pack (£49.90 / 3 classes)</option>
+            <option>Membership</option>
+            <option>Private / Events</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Message</label>
+          <textarea name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="magnetic-btn">Send →</button>
+      </form>
+
+      <aside class="contact-aside">
+        <div class="section-label">— Direct lines</div>
+        <div class="contact-block">
+          <div class="contact-label">Visit</div>
+          <p class="contact-value">{address}</p>
+          <a href={mapsUrl} target="_blank" rel="noopener" class="contact-link">Open in Maps →</a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Phone</div>
+          <a href={`tel:${phoneLink}`} class="contact-value link">{phone}</a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Email</div>
+          <a href={`mailto:${email}`} class="contact-value link">{email}</a>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Nearest tube</div>
+          <p class="contact-value">Devons Road DLR · 1 min walk<br/>Bromley-by-Bow · 8 min walk</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2 class="cta-title">Or just <em>start</em>.</h2>
+    <p class="cta-sub">Three classes for £49.90 — new clients only, valid 15 days.</p>
+    <a href={PRICES_URL} target="_blank" rel="noopener" class="magnetic-btn">Buy intro pack</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .page-hero-title { font-family: 'Fraunces', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -3px; margin-bottom: 1.5rem; }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub { font-size: 1.1rem; color: var(--fg-dim); max-width: 600px; line-height: 1.7; }
+
+  .section { padding: 3rem 3rem 4rem; max-width: 1400px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; }
+  .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+
+  .form-title { font-family: 'Fraunces', serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 400; letter-spacing: -1px; line-height: 1.05; margin-bottom: 2rem; }
+  .form-title em { font-style: italic; color: var(--accent); }
+  .form-row { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-row label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-dim); font-weight: 600; }
+  .form-row input, .form-row textarea, .form-row select {
+    background: var(--bg-soft);
+    border: 1px solid rgba(217, 119, 87, 0.18);
+    border-radius: 4px;
+    padding: 0.9rem 1.1rem;
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus { outline: none; border-color: var(--accent); }
+  .form-row textarea { resize: vertical; }
+
+  .contact-aside { padding-top: 0.5rem; }
+  .contact-block { padding: 1.25rem 0; border-bottom: 1px solid rgba(217, 119, 87, 0.1); }
+  .contact-block:last-child { border-bottom: none; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; font-weight: 600; }
+  .contact-value { color: var(--fg); line-height: 1.6; }
+  .contact-value.link { text-decoration: none; transition: color 0.3s; }
+  .contact-value.link:hover { color: var(--accent); }
+  .contact-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cta-banner {
+    margin: 3rem auto 0;
+    padding: 5rem 3rem;
+    max-width: 1400px;
+    text-align: center;
+    background: var(--bg-soft);
+    border-top: 1px solid rgba(217, 119, 87, 0.15);
+    border-bottom: 1px solid rgba(217, 119, 87, 0.15);
+  }
+  .cta-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; letter-spacing: -1.5px; margin-bottom: 1rem; }
+  .cta-title em { font-style: italic; color: var(--accent); }
+  .cta-sub { color: var(--fg-dim); line-height: 1.7; max-width: 500px; margin: 0 auto 2rem; }
+
+  .magnetic-btn {
+    display: inline-block;
+    padding: 1.1rem 2.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 100px;
+    border: none;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .magnetic-btn:hover { background: var(--accent-warm); transform: translateY(-2px); }
+
+  @media (max-width: 900px) {
+    .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .cta-banner { padding: 3rem 1.5rem; }
+  }
+</style>

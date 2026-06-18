@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const SITE = 'https://tothepilates.co.uk';
+const BOOK_URL = `${SITE}/book-now`;
+const PRICES_URL = `${SITE}/prices`;
+
+// Intro Offer — explicitly "New Clients Only" on the live site
+const intro = {
+  name: 'Intro Offer',
+  price: '£49.90',
+  unit: 'for 3 classes',
+  tagline: '3 classes for new clients. Valid 15 days.',
+  badge: 'New clients only',
+  url: PRICES_URL,
+};
+
+const limited = {
+  name: 'Glow With TTP',
+  price: '£115',
+  unit: 'for 8 classes',
+  tagline: 'Summer Limited Offer · 8 classes valid 1 month.',
+  badge: 'Summer Limited Offer',
+  url: PRICES_URL,
+};
+
+// Class packs — taken verbatim from /prices
+const classPacks = [
+  { name: '1 Class',  price: '£25',  perClass: '£25 per class', meta: '1 class · valid 4 weeks',   url: PRICES_URL },
+  { name: '5 Classes',  price: '£105', perClass: '£21 per class', meta: '5 classes · valid 12 weeks',  url: PRICES_URL },
+  { name: '10 Classes', price: '£200', perClass: '£20 per class', meta: '10 classes · valid 12 weeks', url: PRICES_URL, highlight: true },
+  { name: '15 Classes', price: '£285', perClass: '£19 per class', meta: '15 classes · valid 12 weeks', url: PRICES_URL },
+  { name: '20 Classes', price: '£380', perClass: '£19 per class', meta: '20 classes · valid 16 weeks', url: PRICES_URL },
+];
+---
+
+<BaseLayout title="Prices — To The Pilates" description="Intro offer £49.90 for 3 classes, single classes £25, packs up to 20 classes. All prices on To The Pilates' live page.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Prices</div>
+    <h1 class="page-hero-title">Pick the pack that <em>fits.</em></h1>
+    <p class="page-hero-sub">Drop in for one class, grab the £49.90 new-client intro pack, or buy in bulk for a lower per-class rate. For monthly memberships, see <a href="/memberships">Membership</a>.</p>
+  </section>
+
+  <!-- INTRO + LIMITED OFFER -->
+  <section class="section">
+    <div class="section-label">— Start here</div>
+    <h2 class="section-title">Try the <em>studio.</em></h2>
+    <div class="grid-2 intro-grid">
+      <a href={intro.url} target="_blank" rel="noopener" class="card intro-card primary">
+        <div class="badge">{intro.badge}</div>
+        <h3 class="intro-name">{intro.name}</h3>
+        <div class="intro-price">{intro.price}<span class="intro-unit">{intro.unit}</span></div>
+        <p class="intro-tag">{intro.tagline}</p>
+        <div class="intro-cta">Buy intro<span>→</span></div>
+      </a>
+      <a href={limited.url} target="_blank" rel="noopener" class="card intro-card">
+        <div class="badge">{limited.badge}</div>
+        <h3 class="intro-name">{limited.name}</h3>
+        <div class="intro-price">{limited.price}<span class="intro-unit">{limited.unit}</span></div>
+        <p class="intro-tag">{limited.tagline}</p>
+        <div class="intro-cta">Get the offer<span>→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CLASS PACKS -->
+  <section class="section">
+    <div class="section-label">— Class Packs</div>
+    <h2 class="section-title">Pay as you <em>go.</em></h2>
+    <p class="section-sub">Bigger packs lower the per-class rate. All packs are individual use.</p>
+    <div class="grid-5">
+      {classPacks.map(p => (
+        <a href={p.url} target="_blank" rel="noopener" class:list={['card', 'price-card', { highlight: p.highlight }]}>
+          {p.highlight && <div class="badge floating">Best value</div>}
+          <div class="p-name">{p.name}</div>
+          <div class="p-price">{p.price}</div>
+          <div class="p-meta">{p.perClass}</div>
+          <div class="p-tagline">{p.meta}</div>
+          <div class="p-cta">Buy<span class="arrow">→</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- POLICY -->
+  <section class="section policy">
+    <h3>Good to know</h3>
+    <p>All bookings and payments go through To The Pilates' Mindbody portal. Class credits are individual use. For monthly access, see the <a href="/memberships">Membership</a> page.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .page-hero-title { font-family: 'Fraunces', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -3px; margin-bottom: 1.5rem; }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub { font-size: 1.1rem; color: var(--fg-dim); max-width: 600px; line-height: 1.7; }
+  .page-hero-sub a { color: var(--accent); }
+
+  .section { padding: 2.5rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; letter-spacing: -1.5px; margin-bottom: 1rem; }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-sub { color: var(--fg-dim); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
+
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid rgba(217, 119, 87, 0.15);
+    border-radius: 6px;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(217, 119, 87, 0.4); box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.1); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .intro-grid { gap: 1.25rem; }
+
+  .intro-card {
+    padding: 2.5rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .intro-card.primary { background: #fff1ea; border-color: rgba(217, 119, 87, 0.5); }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+    width: max-content;
+  }
+  .intro-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 400;
+    letter-spacing: -1.2px;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .intro-price {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    color: var(--accent);
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .intro-unit { font-size: 0.9rem; color: var(--fg-dim); margin-left: 0.4rem; font-style: normal; }
+  .intro-tag { color: var(--fg-dim); line-height: 1.6; }
+  .intro-cta {
+    margin-top: 1.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .intro-card:hover .intro-cta span { transform: translateX(4px); transition: transform 0.3s; display: inline-block; }
+
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.75rem;
+    position: relative;
+  }
+  .price-card.highlight { border-color: rgba(217, 119, 87, 0.5); background: #fff1ea; }
+  .badge.floating { position: absolute; top: -10px; right: 1rem; margin-bottom: 0; }
+  .p-name { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg-dim); font-weight: 600; }
+  .p-price {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: -1px;
+    margin: 0.3rem 0 0.1rem;
+  }
+  .p-meta { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-warm); font-weight: 600; }
+  .p-tagline { font-size: 0.75rem; color: var(--fg-dim); margin-top: 0.4rem; opacity: 0.85; font-style: italic; flex: 1; }
+  .p-cta {
+    margin-top: 0.9rem;
+    font-size: 0.68rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .arrow { transition: transform 0.3s; }
+  .card:hover .arrow { transform: translateX(4px); }
+
+  .policy { text-align: center; max-width: 720px; }
+  .policy h3 { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.4rem; color: var(--accent); margin-bottom: 1rem; }
+  .policy p { color: var(--fg-dim); line-height: 1.7; margin-bottom: 1rem; }
+  .policy a { color: var(--accent); }
+
+  @media (max-width: 1100px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) {
+    .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) { .grid-5 { grid-template-columns: 1fr; } }
+</style>

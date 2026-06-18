@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const SITE = 'https://tothepilates.co.uk';
+const BOOK_URL = `${SITE}/book-now`;
+
+// All facts verbatim from /studio on the live site.
+const hours = [
+  { day: 'Monday',    time: '8:00am – 8:00pm' },
+  { day: 'Tuesday',   time: '12:00pm – 8:00pm' },
+  { day: 'Wednesday', time: '7:00am – 8:00pm' },
+  { day: 'Thursday',  time: '7:00am – 8:00pm' },
+  { day: 'Friday',    time: '8:00am – 8:00pm' },
+  { day: 'Saturday',  time: '8:00am – 2:00pm' },
+  { day: 'Sunday',    time: '9:00am – 12:00pm' },
+];
+
+const facilities = [
+  { name: '6 Balanced Body Reformers', body: 'Six professional-grade Reformers for group classes and private sessions.' },
+  { name: '8 Mat Pilates spaces',      body: 'A dedicated mat area for floor-based work with body weight and small props.' },
+  { name: 'Jumpboards',                body: 'Padded jumpboards that attach to the Reformer for low-impact cardio.' },
+];
+
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=To+The+Pilates+Lock+Studios+Corsican+Square+London+E3+3YD';
+---
+
+<BaseLayout title="Studio — To The Pilates" description="A beautiful space for your Pilates practice. Right next door to Devons Road DLR. 6 Reformers, 8 mat spaces, women's-only.">
+  <section class="page-hero">
+    <div class="page-hero-label">— Studio</div>
+    <h1 class="page-hero-title">A beautiful space for your <em>Pilates practice.</em></h1>
+    <p class="page-hero-sub">Lock Studios, Unit G03, 7 Corsican Square in Bow — right next door to Devons Road DLR (1 minute) or 8 minutes from Bromley-by-Bow tube.</p>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="section">
+    <div class="photo-grid">
+      <div class="photo photo-1" style="background-image: url('/assets/studio-1.jpg')"></div>
+      <div class="photo photo-2" style="background-image: url('/assets/studio-2.jpg')"></div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section class="section">
+    <div class="section-label">— Facilities</div>
+    <h2 class="section-title">Inside the <em>studio.</em></h2>
+    <div class="grid-3">
+      {facilities.map(f => (
+        <div class="card facility-card">
+          <h3 class="facility-name">{f.name}</h3>
+          <p class="facility-body">{f.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- INFO GRID — Hours, Address, Transport -->
+  <section class="section">
+    <div class="info-grid">
+      <div>
+        <div class="section-label">— Opening Hours</div>
+        <h2 class="info-title">When we're <em>open.</em></h2>
+        <ul class="hours-list">
+          {hours.map(h => (
+            <li class="hours-row">
+              <span class="hours-day">{h.day}</span>
+              <span class="hours-time">{h.time}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-label">— Find us</div>
+        <h2 class="info-title">How to <em>get here.</em></h2>
+        <div class="address-block">
+          <p class="address-line">Lock Studios, Unit G03</p>
+          <p class="address-line">7 Corsican Square</p>
+          <p class="address-line">London E3 3YD</p>
+          <a href={mapsUrl} target="_blank" rel="noopener" class="map-link">Open in Maps →</a>
+        </div>
+        <div class="transit-block">
+          <div class="transit-label">By DLR</div>
+          <p class="transit-value">Devons Road · 1 min walk (right next door)</p>
+        </div>
+        <div class="transit-block">
+          <div class="transit-label">By Tube</div>
+          <p class="transit-value">Bromley-by-Bow · 8 min walk</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <h2 class="cta-title">Come <em>see it.</em></h2>
+    <p class="cta-sub">Three classes for £49.90 — new clients only, valid 15 days.</p>
+    <a href="/pricing" class="magnetic-btn">View prices</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    min-height: 50vh;
+    padding: 10rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-hero-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .page-hero-title { font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 400; line-height: 1; letter-spacing: -3px; margin-bottom: 1.5rem; }
+  .page-hero-title em { font-style: italic; color: var(--accent); }
+  .page-hero-sub { font-size: 1.1rem; color: var(--fg-dim); max-width: 600px; line-height: 1.7; }
+
+  .section { padding: 2rem 3rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 400; letter-spacing: -1.5px; margin-bottom: 2rem; }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* Photos */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .photo {
+    aspect-ratio: 4/3;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--bg-soft);
+    border-radius: 6px;
+  }
+
+  /* Facilities */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid rgba(217, 119, 87, 0.15);
+    border-radius: 6px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .card:hover { border-color: rgba(217, 119, 87, 0.4); transform: translateY(-2px); }
+  .facility-name { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 400; letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+  .facility-body { color: var(--fg-dim); line-height: 1.6; }
+
+  /* Info grid */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .info-title { font-family: 'Fraunces', serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 400; letter-spacing: -1.2px; margin-bottom: 1.5rem; }
+  .info-title em { font-style: italic; color: var(--accent); }
+
+  .hours-list { list-style: none; padding: 0; display: flex; flex-direction: column; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(217, 119, 87, 0.1);
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: var(--fg); font-weight: 600; font-size: 0.95rem; }
+  .hours-time { color: var(--fg-dim); font-family: 'Fraunces', serif; font-style: italic; font-size: 0.95rem; }
+
+  .address-block { padding-bottom: 1.5rem; border-bottom: 1px solid rgba(217, 119, 87, 0.15); margin-bottom: 1.5rem; }
+  .address-line { color: var(--fg); line-height: 1.5; font-size: 1rem; }
+  .map-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--accent);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .transit-block { padding: 1rem 0; border-bottom: 1px solid rgba(217, 119, 87, 0.1); }
+  .transit-block:last-child { border-bottom: none; }
+  .transit-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.3rem; }
+  .transit-value { color: var(--fg-dim); line-height: 1.5; }
+
+  .cta-banner {
+    margin: 3rem auto 0;
+    padding: 5rem 3rem;
+    max-width: 1400px;
+    text-align: center;
+    background: var(--bg-soft);
+    border-top: 1px solid rgba(217, 119, 87, 0.15);
+    border-bottom: 1px solid rgba(217, 119, 87, 0.15);
+  }
+  .cta-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; letter-spacing: -1.5px; margin-bottom: 1rem; }
+  .cta-title em { font-style: italic; color: var(--accent); }
+  .cta-sub { color: var(--fg-dim); line-height: 1.7; max-width: 500px; margin: 0 auto 2rem; }
+  .magnetic-btn {
+    display: inline-block;
+    padding: 1.1rem 2.5rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .magnetic-btn:hover { background: var(--accent-warm); transform: translateY(-2px); }
+
+  @media (max-width: 900px) {
+    .page-hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .photo-grid, .info-grid, .grid-3 { grid-template-columns: 1fr; gap: 1.5rem; }
+    .info-grid { gap: 3rem; }
+    .cta-banner { padding: 3rem 1.5rem; }
+  }
+</style>
